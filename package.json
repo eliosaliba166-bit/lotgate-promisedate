@@ -1,0 +1,12 @@
+{
+  "name": "lotgate-source",
+  "version": "0.2.0",
+  "description": "LotGate and PromiseDate desks: consent-first partner sites. Source pieces and tests. Demo data only.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node check.mjs",
+    "check": "node check.mjs"
+  }
+}

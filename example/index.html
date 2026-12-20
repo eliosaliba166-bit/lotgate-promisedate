@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starter desk example</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:40rem;margin:1rem auto;padding:0 1rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}button{min-height:2.5rem}</style>
+</head>
+<body>
+<h1>Starter desk example</h1>
+<p>DEMO DATA. The partner here is a built-in fake, so this page needs no network. Serve this folder over http (for example <code>npx serve .</code> from the kit root) because module imports do not work from a file address.</p>
+<p><button id="run" type="button">Decide pallet P-1</button></p>
+<pre id="out" role="status" aria-live="polite"></pre>
+<script type="module">
+import { ExampleDesk } from "./flow.js";
+import { consentCard } from "../src/consent-card.js";
+// A stand-in for the runtime's ActionBridgeClient. In a real site, import the real one from your copy of the runtime.
+class FakeClient {
+  constructor() {}
+  async connect() {}
+  async request(_kind, { args }) { return { pallet: args.pallet, tempBand: "cold", internalCost: 12.5 }; }
+  dispose() {}
+}
+const desk = new ExampleDesk({ ask: (host, request) => consentCard({ host, request }), Client: FakeClient });
+document.getElementById("run").addEventListener("click", async () => {
+  const r = await desk.decide("P-1");
+  document.getElementById("out").textContent = JSON.stringify(r, null, 2);
+});
+</script>
+</body>
+</html>
